@@ -1,70 +1,23 @@
+
 # Student Report Card System (C++)
 
-#include <iostream>
-#include<string>
-using namespace std;
-const int Max_students=50;
-const int subjects=5;
+A console-based C++ program that records student details and subject marks, calculates totals and averages, and displays formatted student reports. Built as **Project 1** during my 1st semester of **BS Computer Engineering** at the **Institute of Space Technology (IST), Islamabad**.
 
-void inputClassData(int rollno[], string names[], string subjectNames[], float marks[][subjects], int totalstudents);
-void displayReport(int rollno[], string names[], string subjectNames[], float marks[][subjects], int totalstudents);
-int main() 
-{
-    int rollno[Max_students];
-    string names[Max_students];
+## Features
+- Supports up to 50 students with input validation
+- Tracks marks across 5 subjects: **Discrete, English, Physics, ICT, and Programming**
+- Uses 1D and 2D arrays with modular functions (`inputClassData` and `displayReport`)
+- Automatically calculates total marks and percentage average per student
 
-    float marks[Max_students][subjects];
-    string subjectNames[subjects]={"Discrete","English","Physics","ICT","Programming"};
+## How to Run
+Compile and run using any C++ compiler (such as `g++`):
 
-    int totalstudents;
+```bash
+g++ main.cpp -o report_system
+./report_system
+```
 
-    cout<<"Enter the total number of students"<<"\n";
-    cin>>totalstudents;
-    while(totalstudents<1|| totalstudents>Max_students)
-    {
-cout<<"Invalid Number.Enter the number between 1 to 50"<<"\n";
-cin>>totalstudents;
-}
-inputClassData(rollno, names, subjectNames, marks, totalstudents);
-displayReport(rollno, names, subjectNames, marks, totalstudents);
- cout << "Setup complete for " << totalstudents << " students!" << endl;
-
-    return 0;
-
-}
-void inputClassData(int rollno[], string names[], string subjectNames[], float marks[][subjects], int totalStudents) 
-{
-    for (int i = 0; i < totalStudents; i++) {
-        cout << "\n--- Enter details for Student " << i + 1 << " ---" << endl;
-        
-        cout << "Enter Roll Number: ";
-        cin >> rollno[i];   
-
-        cout << "Enter Name: ";
-        cin >> names[i];
-        for (int j = 0; j < subjects; j++) {
-            cout << "Enter marks for " << subjectNames[j] << ": "; 
-            cin >> marks[i][j]; 
-        }
-    }
-}
-void displayReport(int rollno[], string names[], string subjectNames[], float marks[][subjects], int totalstudents)
-{
-for(int i=0;i<totalstudents;i++)
-{
-float sum=0;
-cout<<rollno[i]<<"  "<<names[i]<<"\n";
-for(int j=0;j<subjects;j++)
-{
-cout<<subjectNames[j]<<"  "<<marks[i][j]<<"\n";
-sum += marks[i][j];
-}
-float average=sum/subjects;
-cout << "Total: " << sum << " | Average: " << average << "%\n\n";
-
-}
-
-
-}
+## Author
+**Aitzaz Hussain** — 1st Semester Computer Engineering, IST Islamabad
 
 
